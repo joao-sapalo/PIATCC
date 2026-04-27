@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50:  #eff6ff; --color-brand-100: #dbeafe; --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd; --color-brand-400: #60a5fa; --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb; --color-brand-700: #1d4ed8; --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a; --color-brand-950: #172554;
+
+  --color-ink-50:  #f8fafc; --color-ink-100: #f1f5f9; --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1; --color-ink-400: #94a3b8; --color-ink-500: #64748b;
+  --color-ink-600: #475569; --color-ink-700: #334155; --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a; --color-ink-950: #020617;
+
+  --color-panel-dark: #1e293b;
+  --color-canvas-dark: #0f172a;
+
+  --shadow-soft: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-soft-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 dark:bg-canvas-dark text-slate-800 dark:text-slate-100 antialiased font-sans;
+  }
+
+  * {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-600 text-white font-semibold rounded-xl 
+           transition-all hover:bg-brand-700 active:scale-[0.98] shadow-sm hover:shadow-soft-lg disabled:bg-slate-300 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-5 py-2.5 bg-white dark:bg-panel-dark border border-slate-200 dark:border-ink-800 
+           text-ink-700 dark:text-ink-200 font-semibold rounded-xl transition-all hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply flex items-center justify-center gap-2 px-4 py-2 text-slate-600 dark:text-slate-400 font-semibold rounded-xl 
+           transition-all hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 bg-white dark:bg-[#161b27] border border-slate-200 dark:border-[#1e2535] rounded-xl text-sm 
+           outline-none transition-all placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10;
+  }
+
+  .card {
+    @apply bg-white dark:bg-panel-dark border border-slate-200 dark:border-ink-900 rounded-2xl shadow-sm overflow-hidden transition-all;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-soft-lg;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  }
+
+  .msr {
+    font-family: 'Material Symbols Rounded', sans-serif;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .msr.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded', sans-serif;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 24px;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .material-symbols-rounded.icon-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700;
+}
+
+/* Fade-up animation */
+.fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page enter animation */
+.page-enter {
+  animation: pageEnter 0.3s ease-out both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
